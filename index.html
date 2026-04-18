@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSF Présentation</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+}
+
+/* ===================== */
+/* CAPA */
+/* ===================== */
+#intro {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    color: white;
+}
+
+#intro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("capa.jpg");
+    background-size: cover;
+    background-position: center;
+    filter: blur(6px) brightness(0.5);
+    transform: scale(1.1);
+    z-index: 0;
+}
+
+.intro-box {
+    position: relative;
+    z-index: 1;
+    padding: 25px;
+    max-width: 800px;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(4px);
+    border-radius: 15px;
+    animation: fadeIn 1.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.intro-box h1 {
+    font-size: 48px;
+    margin: 0;
+}
+
+.intro-box h2 {
+    font-size: 26px;
+    margin: 10px 0;
+    font-weight: normal;
+}
+
+/* ===================== */
+/* BOTÃO PREMIUM */
+/* ===================== */
+.news-btn {
+    margin-top: 25px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #111827, #1f2937);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.news-btn .arrow {
+    margin-left: 8px;
+    transition: transform 0.3s ease;
+}
+
+.news-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    background: linear-gradient(135deg, #1f2937, #374151);
+}
+
+.news-btn:hover .arrow {
+    transform: translateX(5px);
+}
+
+.news-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: rgba(255,255,255,0.25);
+    transform: skewX(-25deg);
+}
+
+.news-btn:hover::before {
+    animation: shine 0.8s ease;
+}
+
+@keyframes shine {
+    100% {
+        left: 130%;
+    }
+}
+
+/* ===================== */
+/* PRESENTATION */
+/* ===================== */
+#presentation {
+    display: none;
+    padding: 40px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+img {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+/* SITE */
+#site {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- CAPA -->
+<div id="intro">
+    <div class="intro-box">
+        <h1>9E</h1>
+        <h2>João Victor • Ryhana • Luan</h2>
+        <p>Escola Secundária Marques de Castilho</p>
+        <button onclick="start()" class="news-btn">
+            Commencer la présentation <span class="arrow">➜</span>
+        </button>
+    </div>
+</div>
+
+<!-- APRESENTAÇÃO -->
+<div id="presentation">
+
+    <div class="card">
+        <h2>Origines et Identité</h2>
+
+        <p><strong>La Naissance:</strong> "L'organisation est née d'une rupture. En 1971, des médecins français, comme Bernard Kouchner, ont décidé de créer une ONG qui refuse le silence. Ils voulaient soigner, mais aussi témoigner (testemunhar) sur les violations des droits de l'homme."</p>
+
+        <p><strong>Identité:</strong> "C’est une association de bénévoles qui croient que la santé est un droit universel."</p>
+
+        <img src="medico1.jpg">
+    </div>
+
+    <div class="card">
+        <h2>Actions sur le terrain</h2>
+
+        <p>"MSF n'est pas seulement présente dans les hôpitaux, elle est partout où il y a une crise."</p>
+
+        <p><strong>Urgences Vitales:</strong> "Ils interviennent rapidement lors de conflits armés, de famines ou de catastrophes climatiques."</p>
+
+        <p><strong>Logistique:</strong> "Leur force est la logistique. Ils peuvent installer un hôpital de campagne complet en seulement 48 heures."</p>
+
+        <p><strong>Défis Actuels:</strong> "Aujourd’hui, ils luttent activement contre l'antibiorésistance et organisent de grandes campagnes de vaccination dans les zones isolées."</p>
+
+        <img src="medico2.jpg">
+    </div>
+
+    <div class="card">
+        <h2>Principes et Reconnaissance</h2>
+
+        <p>"Pour finir, parlons de ce qui rend MSF unique : son éthique."</p>
+
+        <p><strong>Indépendance financière:</strong> "Plus de 90 % de leurs ressources proviennent de donateurs privés."</p>
+
+        <p><strong>La Charte MSF:</strong> "Ils respectent la neutralité et la priorité est toujours le patient."</p>
+
+        <p><strong>Le Sommet:</strong> "Leur impact mondial a été reconnu en 1999 par le Prix Nobel de la Paix."</p>
+
+        <img src="medico3.jpg">
+    </div>
+
+    <button class="news-btn" onclick="showSite()">
+        Voir les actualités <span class="arrow">➜</span>
+    </button>
+</div>
+
+<!-- SITE -->
+<div id="site">
+
+<section style="padding:40px; max-width:1000px; margin:auto;">
+    <h2>Actualités MSF</h2>
+
+    <iframe width="100%" height="250" src="https://www.youtube.com/embed/pCDV4CMLqk8"></iframe>
+    <br><br>
+    <iframe width="100%" height="250" src="https://www.youtube.com/embed/NZViy-6Xo1w"></iframe>
+</section>
+
+</div>
+
+<script>
+function start(){
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("presentation").style.display = "block";
+}
+
+function showSite(){
+    document.getElementById("presentation").style.display = "none";
+    document.getElementById("site").style.display = "block";
+}
+</script>
+
+</body>
+</html>
